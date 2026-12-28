@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verbes pronominaux en espagnol</title>
+<meta name="claude:search" content="Application pour apprendre la conjugaison des verbes pronominaux réguliers au présent de l’indicatif en espagnol. Une leçon avec tableau de conjugaison, un exercice corrigé de 20 questions, une note et un certificat PDF.">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fff5e6;
+  --card:#fffdf9;
+  --ink:#2d1233;
+  --pro:#d81b60;     /* Rose mexicain / tissage andin */
+  --end:#00897b;     /* Turquoise talavera / altoplano */
+  --gold:#f9a825;    /* Jaune safran / soleil inca */
+  --terracotta:#e65100; /* Orange terracotta */
+  --ok:#2e7d32;
+  --ko:#c62828;
+  --line:#f4c095;
+  --pattern:repeating-linear-gradient(
+    90deg,
+    #d81b60 0px, #d81b60 18px,
+    #f9a825 18px, #f9a825 36px,
+    #00897b 36px, #00897b 54px,
+    #e65100 54px, #e65100 72px,
+    #5e35b1 72px, #5e35b1 90px
+  );
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1f0d24;
+    --card:#2c1433;
+    --ink:#fff5e6;
+    --pro:#ff4081;
+    --end:#26c6da;
+    --gold:#ffd54f;
+    --terracotta:#ff7043;
+    --ok:#66bb6a;
+    --ko:#ff5252;
+    --line:#6a2c70;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1f0d24;
+  --card:#2c1433;
+  --ink:#fff5e6;
+  --pro:#ff4081;
+  --end:#26c6da;
+  --gold:#ffd54f;
+  --terracotta:#ff7043;
+  --ok:#66bb6a;
+  --ko:#ff5252;
+  --line:#6a2c70;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(216,27,96,0.08) 2px, transparent 2px),
+    radial-gradient(circle at 36px 36px, rgba(0,137,123,0.08) 2px, transparent 2px);
+  background-size:48px 48px;
+  color:var(--ink);
+  font:17px/1.5 system-ui,-apple-system,sans-serif;
+}
+body::before, body::after{
+  content:"";
+  display:block;
+  height:10px;
+  width:100%;
+  background:var(--pattern);
+}
+main{max-width:34rem;margin:auto;padding:1.25rem}
+h1{
+  font:700 1.95rem/1.15 Georgia,serif;
+  margin:.4rem 0 1rem;
+  text-align:center;
+  color:var(--pro);
+  text-shadow:1px 1px 0 rgba(249,168,37,0.35);
+}
+section{
+  background:var(--card);
+  border:2px solid var(--line);
+  border-top:5px solid var(--terracotta);
+  border-radius:16px;
+  padding:1.15rem;
+  margin-bottom:1.1rem;
+  box-shadow:0 6px 18px rgba(45,18,51,0.08);
+}
+section:nth-of-type(even){
+  border-top-color:var(--end);
+}
+h2{
+  font-size:1.18rem;
+  margin:0 0 .65rem;
+  color:var(--terracotta);
+}
+section:nth-of-type(even) h2{
+  color:var(--end);
+}
+button,select,input{
+  font:inherit;
+  color:var(--ink);
+  background:var(--card);
+  border:2px solid var(--line);
+  border-radius:10px;
+  padding:.55rem .85rem;
+  transition:transform .1s ease, border-color .15s ease, background .15s ease;
+}
+button{cursor:pointer;font-weight:600}
+button:hover{border-color:var(--pro);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+nav{display:flex;gap:.6rem;margin-bottom:1.1rem}
+nav button{
+  flex:1;
+  background:var(--card);
+  border-color:var(--line);
+}
+button[aria-pressed="true"],.main{
+  background:linear-gradient(135deg, var(--pro), var(--terracotta));
+  color:#fff;
+  border-color:transparent;
+  box-shadow:0 3px 10px rgba(216,27,96,0.28);
+}
+.main:hover{filter:brightness(1.06);border-color:transparent}
+#re{
+  border-color:var(--end);
+  color:var(--end);
+}
+#re:hover{
+  background:var(--end);
+  color:#fff;
+}
+#acc button{
+  background:rgba(249,168,37,0.18);
+  border-color:var(--gold);
+  color:var(--ink);
+  min-width:2.4rem;
+}
+#acc button:hover{
+  background:var(--gold);
+  color:#2d1233;
+}
+table{width:100%;border-collapse:collapse;font-size:1.2rem;margin-top:.8rem}
+td{padding:.42rem .2rem;border-bottom:1px dashed var(--line)}
+tr:last-child td{border-bottom:none}
+td:first-child{font-size:.95rem;opacity:.9}
+.p{color:var(--pro);font-weight:700}
+.e{color:var(--end);font-weight:700}
+select,input{width:100%}
+select:focus,input:focus{outline:none;border-color:var(--end);box-shadow:0 0 0 3px rgba(0,137,123,0.18)}
+.big{font:700 1.55rem Georgia,serif;margin:.35rem 0;color:var(--pro)}
+.row{display:flex;gap:.45rem;flex-wrap:wrap;margin:.65rem 0}
+#fb{min-height:3em;font-weight:600}
+progress{
+  width:100%;
+  height:12px;
+  border-radius:999px;
+  overflow:hidden;
+  accent-color:var(--pro);
+}
+.cert{
+  text-align:center;
+  border:6px double var(--pro);
+  outline:3px solid var(--gold);
+  outline-offset:-12px;
+  border-radius:10px;
+  padding:1.4rem 1rem;
+  font-family:Georgia,serif;
+  background:linear-gradient(180deg, rgba(249,168,37,0.10), rgba(0,137,123,0.06));
+}
+.cert h2{font-size:1.65rem;color:var(--pro)}
+.note{font-size:3.2rem;font-weight:700;color:var(--end);margin:.2rem 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Los verbos pronominales</h1>
+<nav>
+<button id="tl" aria-pressed="true">Leçon</button>
+<button id="te" aria-pressed="false">Exercice</button>
+</nav>
+
+<div id="lecon">
+<section>
+<h2>La méthode</h2>
+<p>1. Enlevez <b class="p">se</b> et la terminaison <b class="e">-ar, -er, -ir</b> pour trouver le radical.<br>
+2. Placez le <b class="p">pronom</b> devant le verbe.<br>
+3. Ajoutez la <b class="e">terminaison</b> au radical.</p>
+<p>À la forme négative, <i>no</i> se place avant le pronom : <i>no me ducho</i>.</p>
+</section>
+<section>
+<h2>Conjuguer un verbe</h2>
+<select id="vl" aria-label="Verbe"></select>
+<table id="tab"></table>
+</section>
+</div>
+
+<div id="exo" hidden>
+<section id="quiz">
+<p id="score" style="margin:0;font-weight:600;color:var(--end)"></p>
+<progress id="bar" max="20" value="0" aria-label="Progression"></progress>
+<p class="big" id="q"></p>
+<p id="sens" style="margin:0 0 .8rem"></p>
+<input id="rep" placeholder="Pronom + verbe" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Votre réponse">
+<div class="row" id="acc"></div>
+<div class="row"><button class="main" id="ok">Vérifier</button></div>
+<p id="fb" role="status"></p>
+</section>
+<section id="fin" hidden>
+<div class="cert">
+<h2>Certificat de réussite</h2>
+<p>Conjugaison des verbes pronominaux en espagnol</p>
+<p class="note" id="note"></p>
+<p id="mention"></p>
+</div>
+<p><label for="nom">Votre prénom et votre nom</label><input id="nom" maxlength="40" autocomplete="name"></p>
+<div class="row"><button class="main" id="pdf">Télécharger le certificat en PDF</button><button id="re">Recommencer avec d’autres questions</button></div>
+<p id="msg" role="status"></p>
+<div id="err"></div>
+</section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const V=[["levantarse","se lever"],["ducharse","se doucher"],["lavarse","se laver"],["peinarse","se coiffer"],["llamarse","s’appeler"],["bañarse","se baigner"],["quedarse","rester"],["arreglarse","se préparer"],["cepillarse","se brosser"],["maquillarse","se maquiller"],["afeitarse","se raser"],["relajarse","se détendre"],["preocuparse","s’inquiéter"],["meterse","se mettre, entrer"],["atreverse","oser"],["comerse","manger entièrement"],["aburrirse","s’ennuyer"],["subirse","monter"],["asustarse","prendre peur"],["unirse","se joindre"]];
+const S=["yo","tú","él, ella, usted","nosotros, nosotras","vosotros, vosotras","ellos, ellas, ustedes"];
+const P=["me","te","se","nos","os","se"];
+const E={ar:["o","as","a","amos","áis","an"],er:["o","es","e","emos","éis","en"],ir:["o","es","e","imos","ís","en"]};
+const $=id=>document.getElementById(id);
+const parts=(v,i)=>[P[i],v.slice(0,-4),E[v.slice(-4,-2)][i]];
+const html=([p,r,e])=>`<span class="p">${p}</span> ${r}<span class="e">${e}</span>`;
+
+V.forEach(([v,f],i)=>$("vl").add(new Option(`${v} (${f})`,i)));
+function table(){const v=V[$("vl").value][0];$("tab").innerHTML=S.map((s,i)=>`<tr><td>${s}</td><td>${html(parts(v,i))}</td></tr>`).join("")}
+$("vl").onchange=table;table();
+
+let cur,done,good,total,list,errs,dl=null,used=[];
+try{used=JSON.parse(localStorage.getItem("vus"))||[]}catch(e){}
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(){
+  if(used.length>=120)used=[];
+  list=mix(V.map((_,v)=>{let l=[0,1,2,3,4,5].filter(i=>!used.includes(v*6+i));if(!l.length)l=[0,1,2,3,4,5];return [v,mix(l)[0]]}));
+  list.forEach(([v,i])=>used.push(v*6+i));
+  try{localStorage.setItem("vus",JSON.stringify(used))}catch(e){}
+  good=total=0;errs=[];$("quiz").hidden=false;$("fin").hidden=true;$("msg").textContent="";next();
+}
+function next(){
+  if(total===20)return end();
+  cur=list[total];done=false;
+  const [v,i]=cur;
+  $("q").textContent=`${V[v][0]} → ${S[i]}`;
+  $("sens").textContent=V[v][1];
+  $("rep").value="";$("rep").readOnly=false;$("fb").textContent="";$("ok").textContent="Vérifier";
+  $("score").textContent=`Question ${total+1} sur 20`;
+}
+const mention=()=>good>=18?"Excellent travail":good>=14?"Très bon travail":good>=10?"Bon travail":"Continuez vos efforts";
+function end(){
+  $("quiz").hidden=true;$("fin").hidden=false;
+  $("note").textContent=good+" / 20";$("mention").textContent=mention();
+  $("err").innerHTML=errs.length?"<h2>À revoir</h2>"+errs.map(e=>`<p>${e}</p>`).join(""):"";
+}
+function check(){
+  if(done){next();$("rep").focus();return}
+  const a=$("rep").value.normalize("NFC").trim().toLowerCase().replace(/\s+/g," ");
+  if(!a){$("fb").textContent="Écrivez une réponse, par exemple : me lavo.";return}
+  const x=parts(V[cur[0]][0],cur[1]),sol=`${x[0]} ${x[1]}${x[2]}`,win=a===sol;
+  done=true;total++;$("bar").value=total;if(win)good++;else errs.push(`${V[cur[0]][0]} (${S[cur[1]]}) : ${html(x)}`);
+  $("fb").style.color=win?"var(--ok)":"var(--ko)";
+  $("fb").innerHTML=(win?"Correct : ":"Pas tout à fait. La réponse est : ")+html(x);
+  $("rep").readOnly=true;$("ok").textContent=total===20?"Voir ma note":"Question suivante";
+}
+$("ok").onclick=check;
+$("rep").onkeydown=e=>{if(e.key==="Enter")check()};
+["á","é","í","ñ"].forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>{const r=$("rep");if(r.readOnly)return;r.setRangeText(c,r.selectionStart,r.selectionEnd,"end");r.focus()};$("acc").append(b)});
+function show(ex){$("exo").hidden=!ex;$("lecon").hidden=ex;$("te").setAttribute("aria-pressed",ex);$("tl").setAttribute("aria-pressed",!ex)}
+$("tl").onclick=()=>show(false);$("te").onclick=()=>show(true);
+$("re").onclick=()=>{$("bar").value=0;start()};
+window.claude?.use("downloads").then(d=>{dl=d});
+$("pdf").onclick=async()=>{
+  const nom=$("nom").value.trim(),say=t=>$("msg").textContent=t;
+  if(!nom)return say("Écrivez d’abord votre nom.");
+  if(!window.jspdf)return say("Le module PDF n’a pas pu se charger. Rechargez la page.");
+  const d=new jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4"});
+  const t=(x,y,size,color,style="normal")=>{d.setFont("times",style);d.setFontSize(size);d.setTextColor(color);d.text(x,148.5,y,{align:"center"})};
+  d.setFillColor("#fff5e6");d.rect(0,0,297,210,"F");
+  d.setDrawColor("#d81b60");d.setLineWidth(3.5);d.rect(10,10,277,190);
+  d.setDrawColor("#f9a825");d.setLineWidth(1.5);d.rect(14,14,269,182);
+  d.setDrawColor("#00897b");d.setLineWidth(.9);d.rect(17,17,263,176);
+  t("Certificat de réussite",45,38,"#d81b60","bold");
+  t("décerné à",63,15,"#e65100","italic");
+  t(nom,83,30,"#2d1233","bolditalic");
+  d.line(75,89,222,89);
+  t("pour l'exercice de conjugaison des verbes pronominaux réguliers",104,16,"#2d1233");
+  t("au présent de l'indicatif en espagnol",113,16,"#2d1233");
+  t(good+" / 20",142,54,"#00897b","bold");
+  t(mention(),157,18,"#2d1233","italic");
+  t(good>=10?"¡Enhorabuena!":"¡Ánimo!",170,20,"#d81b60","bold");
+  t("Le "+new Date().toLocaleDateString("fr-FR"),185,12,"#555555");
+  if(!dl){return say("Le téléchargement n’est pas disponible dans cette vue. Ouvrez l’application depuis votre compte Claude.")}
+  try{await dl.save({filename:"certificat-espagnol.pdf",data:d.output("blob")});say("Certificat enregistré.")}
+  catch(e){say("Le certificat n’a pas été enregistré. Réessayez.")}
+};
+start();
+</script>
+</body>
+</html>
